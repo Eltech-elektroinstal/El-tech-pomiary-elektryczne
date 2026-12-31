@@ -6,36 +6,46 @@
 <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  html { scroll-behavior: smooth; }
-  body { background: #000000; color: #f8fafc; line-height: 1.6; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  html, body { width: 100%; overflow-x: hidden; scroll-behavior: smooth; background: #000000; color: #f8fafc; line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-  nav { background: #000000; border-bottom: 1px solid #222; padding: 12px 0; position: sticky; top: 0; z-index: 100; }
+  /* Nawigacja */
+  nav { width: 100%; background: #000000; border-bottom: 1px solid #222; padding: 12px 0; position: sticky; top: 0; z-index: 100; }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
   .logo-img { height: 52px; width: auto; display: block; }
   .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
   .menu a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: bold; }
   .menu a:hover { color: #facc15; }
 
-  .btn { background: #facc15; color: #000000; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 15px; }
+  .btn { background: #facc15; color: #000000; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 15px; transition: 0.2s; }
   .btn:hover { background: #fde047; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-dark { background: rgba(24, 24, 27, 0.9); color: #fff; border: 1px solid #444; }
   .btn-sm { padding: 9px 16px; font-size: 13px; }
 
-  /* Podkład z logo-wizytowka.png */
+  /* BANER NA CAŁĄ SZEROKOŚĆ STRONY */
   .hero {
-    padding: 64px 0;
+    width: 100%;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
     border-bottom: 1px solid #27272a;
-    background: linear-gradient(to right, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0.65) 100%), url('logo-wizytowka.png') center/cover no-repeat;
+    background-color: #090d16;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.90) 35%, rgba(0, 0, 0, 0.50) 100%), url('logo-wizytowka.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
-  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; }
+  .hero .wrap { width: 100%; }
+  .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px; align-items: center; }
   .tag { display: inline-block; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #facc15; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px; }
-  .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+  .hero h1 { font-size: clamp(30px, 4.5vw, 44px); line-height: 1.15; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.85); }
   .hero h1 span { color: #facc15; }
-  .hero p { color: #e2e8f0; margin-bottom: 24px; font-size: 16px; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+  .hero p { color: #f1f5f9; margin-bottom: 24px; font-size: 16px; text-shadow: 0 1px 6px rgba(0,0,0,0.85); }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  .hero-box { background: rgba(10, 10, 12, 0.85); border: 1px solid #3f3f46; border-radius: 14px; padding: 14px; text-align: center; backdrop-filter: blur(4px); }
+  .hero-box { background: rgba(10, 10, 12, 0.82); border: 1px solid #3f3f46; border-radius: 14px; padding: 14px; text-align: center; backdrop-filter: blur(4px); }
   .hero-box img { width: 100%; border-radius: 10px; display: block; margin-bottom: 10px; }
   .hero-box p { font-size: 13px; color: #cbd5e1; margin: 0; }
 
@@ -62,7 +72,11 @@
   .qr-wrap { display: flex; align-items: center; gap: 16px; background: #090b10; border: 1px solid #3f3f46; padding: 14px; border-radius: 10px; margin-top: 14px; flex-wrap: wrap; }
   .qr-box { background: #fff; padding: 8px; border-radius: 8px; line-height: 0; }
   input, select, textarea { width: 100%; padding: 11px; margin: 6px 0 14px; background: #05070a; border: 1px solid #334155; color: #fff; border-radius: 8px; font-size: 14px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #facc15; }
   label { font-size: 13px; color: #cbd5e1; font-weight: bold; }
+  .status-box { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 14px; display: none; }
+  .status-ok { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #34d399; }
+  .status-err { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #f87171; }
   footer { text-align: center; padding: 28px 20px; color: #71717a; font-size: 13px; }
   .call-fab { position: fixed; bottom: 18px; right: 18px; background: #facc15; color: #000; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; text-decoration: none; font-weight: bold; box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4); }
 </style>
@@ -125,7 +139,7 @@
     <div class="grid">
       <div class="project-card">
         <div class="project-img-wrap">
-          <img src="realizacja1.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 1 (realizacja1.jpg)';" alt="Odbiór domu jednorodzinnego">
+          <img src="realizacja1.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 1';" alt="Odbiór domu jednorodzinnego">
         </div>
         <div class="project-body">
           <h3>Odbiór domu jednorodzinnego</h3>
@@ -135,7 +149,7 @@
 
       <div class="project-card">
         <div class="project-img-wrap">
-          <img src="realizacja2.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 2 (realizacja2.jpg)';" alt="Przegląd 5-letni obiektu">
+          <img src="realizacja2.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 2';" alt="Przegląd 5-letni obiektu">
         </div>
         <div class="project-body">
           <h3>Przegląd 5-letni obiektu</h3>
@@ -145,7 +159,7 @@
 
       <div class="project-card">
         <div class="project-img-wrap">
-          <img src="realizacja3.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 3 (realizacja3.jpg)';" alt="Pomiary uziemienia i odgromówki">
+          <img src="realizacja3.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 3';" alt="Pomiary uziemienia i odgromówki">
         </div>
         <div class="project-body">
           <h3>Pomiary uziemienia i odgromówki</h3>
@@ -165,9 +179,9 @@
         <div class="info-item">✉️ E-mail: <a href="mailto:eltech.elektroinstal@gmail.com">eltech.elektroinstal@gmail.com</a></div>
         <div class="info-item">📍 Obszar działania: <strong>Siemiatycze i okolice</strong></div>
 
-                <div class="qr-wrap">
+        <div class="qr-wrap">
           <div class="qr-box">
-            <img src="qrcode.png" width="130" height="130" alt="Kod QR wizytówki EL Tech">
+            <img src="qrcode.png" style="width:130px; height:auto; display:block;" alt="Kod QR wizytówki EL Tech">
           </div>
           <div>
             <strong style="color:#facc15; display:block; margin-bottom:4px;">Wizytówka QR</strong>
@@ -175,30 +189,38 @@
             <button type="button" onclick="pobierzKontakt()" class="btn btn-sm">⬇ Zapisz kontakt (.vcf)</button>
           </div>
         </div>
+      </div>
 
-          
-           
       <div class="card">
         <h3>Formularz zgłoszeniowy</h3>
-        <form action="https://formsubmit.co" method="POST">
+        <form id="zgloszenieForm">
           <input type="hidden" name="_subject" value="Nowe zgłoszenie pomiarów - EL Tech">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+
           <label>Imię i nazwisko / Firma *</label>
-          <input type="text" name="Imie" placeholder="Jan Kowalski" required>
+          <input type="text" id="f_imie" name="Imie_i_nazwisko" placeholder="Jan Kowalski" required>
+
           <label>Telefon kontaktowy *</label>
-          <input type="tel" name="Telefon" placeholder="np. 600 000 000" required>
+          <input type="tel" id="f_tel" name="Telefon" placeholder="np. 600 000 000" required>
+
           <label>Miejscowość *</label>
-          <input type="text" name="Miejscowosc" placeholder="np. Siemiatycze" required>
+          <input type="text" id="f_miasto" name="Miejscowosc" placeholder="np. Siemiatycze" required>
+
           <label>Rodzaj pomiarów</label>
-          <select name="Usluga">
+          <select id="f_usluga" name="Rodzaj_uslugi">
             <option>Odbiór budynku (nowa instalacja)</option>
             <option>Przegląd 5-letni</option>
             <option>Pomiary do ubezpieczenia</option>
             <option>Badanie RCD / Zs / izolacji</option>
             <option>Pomiary uziemień / odgromówki</option>
           </select>
+
           <label>Dodatkowe informacje</label>
-          <textarea name="Wiadomosc" rows="3" placeholder="Opisz krótko zakres prac lub preferowany termin..."></textarea>
-          <button type="submit" class="btn" style="width:100%;">Wyślij zgłoszenie</button>
+          <textarea id="f_opis" name="Wiadomosc" rows="3" placeholder="Opisz krótko zakres prac lub preferowany termin..."></textarea>
+
+          <button type="submit" id="sendBtn" class="btn" style="width:100%;">Wyślij zgłoszenie</button>
+          <div id="formMsg" class="status-box"></div>
         </form>
       </div>
     </div>
@@ -211,7 +233,6 @@
 
 <script>
   const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:EL Tech Pomiary Elektryczne\nORG:EL Tech Pomiary Elektryczne\nTEL;TYPE=CELL:+48791612179\nEMAIL:eltech.elektroinstal@gmail.com\nADR;TYPE=WORK:;;Siemiatycze;;;;Polska\nEND:VCARD";
-  document.getElementById("qr").src = "https://qrserver.com" + encodeURIComponent(vcard);
 
   function pobierzKontakt() {
     const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8;" });
@@ -220,6 +241,48 @@
     link.download = "EL_Tech_Pomiary_Elektryczne.vcf";
     link.click();
   }
+
+  const form = document.getElementById("zgloszenieForm");
+  const sendBtn = document.getElementById("sendBtn");
+  const formMsg = document.getElementById("formMsg");
+
+  form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Wysyłanie...";
+    formMsg.className = "status-box";
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch("https://formsubmit.co", {
+        method: "POST",
+        body: data,
+        headers: { "Accept": "application/json" }
+      });
+
+      if (res.ok) {
+        formMsg.className = "status-box status-ok";
+        formMsg.innerHTML = "✓ <strong>Dziękujemy!</strong> Zgłoszenie zostało wysłane. Oddzwonimy wkrótce.";
+        form.reset();
+      } else {
+        throw new Error("Błąd serwera");
+      }
+    } catch (err) {
+      const imie = document.getElementById("f_imie").value;
+      const tel = document.getElementById("f_tel").value;
+      const miasto = document.getElementById("f_miasto").value;
+      const usluga = document.getElementById("f_usluga").value;
+      const opis = document.getElementById("f_opis").value;
+      const mailBody = encodeURIComponent(`Imię: ${imie}\nTelefon: ${tel}\nMiejscowość: ${miasto}\nUsługa: ${usluga}\nOpis: ${opis}`);
+
+      formMsg.className = "status-box status-err";
+      formMsg.innerHTML = `Nie udało się wysłać automatycznie. <a href="mailto:eltech.elektroinstal@https://gmail.com{mailBody}" style="color:#facc15; text-decoration:underline;">Kliknij tutaj, aby wysłać przez swój e-mail</a> lub zadzwoń: <strong>791 612 179</strong>.`;
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Wyślij zgłoszenie";
+    }
+  });
 </script>
 </body>
 </html>
