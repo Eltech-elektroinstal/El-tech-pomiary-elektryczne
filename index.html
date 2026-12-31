@@ -5,46 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
     <meta name="description" content="Profesjonalne pomiary elektryczne w Siemiatyczach i okolicach. Odbiory budynków, przeglądy 5-letnie, pomiary do ubezpieczenia, uprawnienia SEP.">
-    
-    <!-- Tailwind CSS z CDN (idealne pod GitHub Pages) -->
+
+    <!-- Tailwind CSS -->
     <script src="https://tailwindcss.com"></script>
-    
+
     <!-- Czcionki Google Fonts -->
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    
+
     <!-- Ikony Lucide -->
     <script src="https://unpkg.com"></script>
+
+    <!-- Generator kodu QR -->
+    <script src="https://cloudflare.com"></script>
 
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
+            background-color: #090d16;
             color: #f8fafc;
         }
-        .brand-yellow { color: #facc15; }
-        .bg-brand-yellow { background-color: #facc15; }
-        .border-brand-yellow { border-color: #facc15; }
-        .hero-overlay {
-            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 35%, rgba(15, 23, 42, 0.65) 100%);
+        /* Techniczna siatka w tle */
+        .tech-grid {
+            background-image: 
+                linear-gradient(to right, rgba(250, 204, 21, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(250, 204, 21, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at 75% 35%, rgba(250, 204, 21, 0.14), transparent 45%),
+                        linear-gradient(180deg, rgba(9, 13, 22, 0.75) 0%, #090d16 100%);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        #qrcode img {
+            margin: 0 auto;
+            border-radius: 0.5rem;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-yellow-400 selection:text-slate-900">
+<body class="antialiased selection:bg-yellow-400 selection:text-slate-950">
 
     <!-- NAWIGACJA -->
-    <header class="fixed w-full top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+    <header class="fixed w-full top-0 z-50 bg-slate-950/85 backdrop-blur-lg border-b border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- Logo tekstowe (nawiązujące do wizytówki) -->
-                <a href="#" class="flex items-center gap-2 group">
-                    <div class="bg-yellow-400 text-slate-950 font-black text-xl px-2.5 py-1 rounded tracking-tighter transform -skew-x-6 group-hover:scale-105 transition">
-                        E<span class="text-white drop-shadow">⚡</span>T
+                <!-- Logo nawiązujące bezpośrednio do wizytówki -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative flex items-center justify-center bg-slate-900 border border-yellow-400/40 px-2.5 py-1.5 rounded-lg shadow-inner group-hover:border-yellow-400 transition">
+                        <span class="font-black text-2xl tracking-tighter text-white italic">E</span>
+                        <svg class="w-4 h-6 text-yellow-400 -mx-0.5 drop-shadow-[0_0_8px_rgba(250,204,21,0.7)]" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/>
+                        </svg>
+                        <span class="font-black text-2xl tracking-tighter text-yellow-400 italic">T</span>
                     </div>
                     <div>
-                        <span class="font-extrabold text-xl tracking-tight text-white">EL <span class="text-yellow-400">Tech</span></span>
-                        <span class="block text-[11px] uppercase tracking-widest text-slate-400 -mt-1">Pomiary Elektryczne</span>
+                        <div class="flex items-center gap-1">
+                            <span class="font-extrabold text-xl tracking-tight text-white">EL</span>
+                            <span class="font-extrabold text-xl tracking-tight text-yellow-400">Tech</span>
+                        </div>
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 -mt-1">Pomiary Elektryczne</span>
                     </div>
                 </a>
 
@@ -54,26 +78,26 @@
                     <a href="#uslugi" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Usługi</a>
                     <a href="#realizacje" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Realizacje</a>
                     <a href="#kontakt" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Kontakt</a>
-                    <a href="tel:+48791612179" class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm transition shadow-lg shadow-yellow-400/20">
-                        <i data-lucide="phone" class="w-4 h-4"></i>
+                    <a href="tel:+48791612179" class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition shadow-lg shadow-yellow-400/20 hover:shadow-yellow-400/35">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
                         791 612 179
                     </a>
                 </nav>
 
                 <!-- Przycisk Mobile Menu -->
-                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
+                <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden text-slate-300 hover:text-yellow-400 p-2 rounded-lg border border-slate-800">
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
             </div>
         </div>
 
         <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
-            <a href="#o-nas" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">O nas</a>
-            <a href="#uslugi" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Usługi</a>
-            <a href="#realizacje" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Realizacje</a>
-            <a href="#kontakt" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Kontakt</a>
-            <a href="tel:+48791612179" class="flex items-center justify-center gap-2 bg-yellow-400 text-slate-950 font-bold py-3 rounded-lg mt-4">
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#o-nas" class="block py-2.5 px-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-yellow-400">O nas</a>
+            <a href="#uslugi" class="block py-2.5 px-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-yellow-400">Usługi</a>
+            <a href="#realizacje" class="block py-2.5 px-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-yellow-400">Realizacje</a>
+            <a href="#kontakt" class="block py-2.5 px-3 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900 hover:text-yellow-400">Kontakt</a>
+            <a href="tel:+48791612179" class="flex items-center justify-center gap-2 bg-yellow-400 text-slate-950 font-bold py-3.5 rounded-xl mt-4">
                 <i data-lucide="phone" class="w-5 h-5"></i>
                 Zadzwoń: 791 612 179
             </a>
@@ -81,74 +105,57 @@
     </header>
 
     <!-- SEKCJA GŁÓWNA (HERO) -->
-    <section class="relative pt-20 min-h-[85vh] flex items-center bg-slate-900 overflow-hidden">
-        <!-- Tło: najpierw próbuje załadować Twój plik logo-wizytowka.png, a w razie braku zdjęcie rozdzielnicy -->
-        <div class="absolute inset-0 z-0">
-            <img src="logo-wizytowka.png" 
-                 onerror="this.src='https://unsplash.com'" 
-                 alt="Rozdzielnica elektryczna i miernik Sonel MPI" 
-                 class="w-full h-full object-cover object-right opacity-60">
-            <div class="absolute inset-0 hero-overlay"></div>
-        </div>
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden tech-grid">
+        <div class="absolute inset-0 hero-gradient pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-6">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    Uprawnienia SEP • Pełne Protokoły
-                </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                    Profesjonalne <span class="text-yellow-400">Pomiary Elektryczne</span>
-                </h1>
-                <p class="text-lg text-slate-300 mb-8 leading-relaxed">
-                    Kompleksowe badania instalacji elektrycznych dla domów, firm i instytucji na terenie <strong class="text-white">Siemiatycz i okolic</strong>. Gwarancja bezpieczeństwa, nowoczesny sprzęt pomiarowy oraz dokumentacja honorowana przez nadzór budowlany i ubezpieczycieli.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#kontakt" class="inline-flex justify-center items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition shadow-lg shadow-yellow-400/20">
-                        Zamów pomiar
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                    </a>
-                    <a href="#uslugi" class="inline-flex justify-center items-center gap-2 bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-8 py-4 rounded-xl text-base transition">
-                        Zakres usług
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Lewa kolumna: Tekst -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs font-bold uppercase tracking-wider mb-6">
+                        <span class="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
+                        Siemiatycze i okolice • Uprawnienia SEP
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1] mb-6">
+                        Precyzyjne <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500">Pomiary Elektryczne</span> i Protokoły
+                    </h1>
+                    
+                    <p class="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
+                        Kompleksowe badania ochronne instalacji elektrycznych dla domów, wspólnot oraz firm. Gwarantujemy certyfikowany sprzęt pomiarowy i pełną dokumentację wymaganą przy odbiorach budynków oraz polisach ubezpieczeniowych.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 mb-10">
+                        <a href="#kontakt" class="inline-flex justify-center items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition shadow-xl shadow-yellow-400/20">
+                            Zgłoś pomiar online
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#uslugi" class="inline-flex justify-center items-center gap-2 bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700/80 font-semibold px-8 py-4 rounded-xl text-base transition">
+                            Zobacz zakres usług
+                        </a>
+                    </div>
 
-    <!-- ZAKŁADKA: O NAS -->
-    <section id="o-nas" class="py-24 bg-slate-950 border-t border-slate-900">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="relative">
-                    <img src="https://unsplash.com" 
-                         alt="Specjalista wykonujący pomiary elektryczne" 
-                         class="rounded-2xl shadow-2xl border border-slate-800 object-cover h-[420px] w-full">
-                    <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl hidden sm:block">
-                        <div class="flex items-center gap-4">
-                            <div class="bg-yellow-400/20 p-3 rounded-xl text-yellow-400">
-                                <i data-lucide="award" class="w-8 h-8"></i>
-                            </div>
-                            <div>
-                                <p class="text-2xl font-extrabold text-white">100%</p>
-                                <p class="text-sm text-slate-400">Zgodności z normami PN-HD</p>
-                            </div>
+                    <!-- Szybkie atuty -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+                        <div>
+                            <p class="text-2xl font-extrabold text-white">SEP</p>
+                            <p class="text-xs text-slate-400">Uprawnienia E i D</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-yellow-400">5 lat</p>
+                            <p class="text-xs text-slate-400">Przeglądy okresowe</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-white">24–48h</p>
+                            <p class="text-xs text-slate-400">Gotowe protokoły</p>
                         </div>
                     </div>
                 </div>
 
-                <div>
-                    <h2 class="text-yellow-400 font-semibold text-sm uppercase tracking-wider mb-2">O firmie EL Tech</h2>
-                    <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6">Bezpieczeństwo Twojej instalacji w rękach fachowców</h3>
-                    <p class="text-slate-400 mb-6 leading-relaxed">
-                        <strong class="text-slate-200">EL Tech Pomiary Elektryczne</strong> to lokalna firma z siedzibą w <strong class="text-slate-200">Siemiatyczach</strong>, specjalizująca się w diagnostyce, przeglądach okresowych oraz odbiorach technicznych instalacji elektrycznych.
-                    </p>
-                    <p class="text-slate-400 mb-8 leading-relaxed">
-                        Pracujemy na certyfikowanych, wzorcowanych miernikach wielofunkcyjnych (m.in. Sonel MPI), co gwarantuje najwyższą precyzję wyników. Po każdym zleceniu wystawiamy czytelny, oficjalny protokół wymagany przez prawo budowlane oraz towarzystwa ubezpieczeniowe.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="flex items-start gap-3">
-                            <i data-lucide="check-circle-2" class="w-5 h-5 text-yellow-400 shrink-0 mt-1"></i>
-                            <div>
-                                <h4 class="font-semibold text-white">Uprawnienia SEP (E i D)</h4>
+                <!-- Prawa kolumna: Wizualizacja z banerem z wizytówki -->
+                <div class="lg:col-span-5">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400/40 to-amber-600/30 rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition duration-500"></div>
+                        <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 shadow-2xl">
+                            <img src="logo-wizytowka.png" 
