@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
+    <meta name="description" content="Profesjonalne pomiary elektryczne w Siemiatyczach i okolicach. Odbiory budynków, przeglądy 5-letnie, pomiary do ubezpieczenia, uprawnienia SEP.">
+    
+    <!-- Tailwind CSS z CDN (idealne pod GitHub Pages) -->
+    <script src="https://tailwindcss.com"></script>
+    
+    <!-- Czcionki Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- Ikony Lucide -->
+    <script src="https://unpkg.com"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .brand-yellow { color: #facc15; }
+        .bg-brand-yellow { background-color: #facc15; }
+        .border-brand-yellow { border-color: #facc15; }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 35%, rgba(15, 23, 42, 0.65) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-yellow-400 selection:text-slate-900">
+
+    <!-- NAWIGACJA -->
+    <header class="fixed w-full top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo tekstowe (nawiązujące do wizytówki) -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="bg-yellow-400 text-slate-950 font-black text-xl px-2.5 py-1 rounded tracking-tighter transform -skew-x-6 group-hover:scale-105 transition">
+                        E<span class="text-white drop-shadow">⚡</span>T
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight text-white">EL <span class="text-yellow-400">Tech</span></span>
+                        <span class="block text-[11px] uppercase tracking-widest text-slate-400 -mt-1">Pomiary Elektryczne</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#o-nas" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">O nas</a>
+                    <a href="#uslugi" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Usługi</a>
+                    <a href="#realizacje" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Realizacje</a>
+                    <a href="#kontakt" class="text-sm font-medium text-slate-300 hover:text-yellow-400 transition">Kontakt</a>
+                    <a href="tel:+48791612179" class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm transition shadow-lg shadow-yellow-400/20">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        791 612 179
+                    </a>
+                </nav>
+
+                <!-- Przycisk Mobile Menu -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#o-nas" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">O nas</a>
+            <a href="#uslugi" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Usługi</a>
+            <a href="#realizacje" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Realizacje</a>
+            <a href="#kontakt" class="block py-2 text-base font-medium text-slate-300 hover:text-yellow-400">Kontakt</a>
+            <a href="tel:+48791612179" class="flex items-center justify-center gap-2 bg-yellow-400 text-slate-950 font-bold py-3 rounded-lg mt-4">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+                Zadzwoń: 791 612 179
+            </a>
+        </div>
+    </header>
+
+    <!-- SEKCJA GŁÓWNA (HERO) -->
+    <section class="relative pt-20 min-h-[85vh] flex items-center bg-slate-900 overflow-hidden">
+        <!-- Tło: najpierw próbuje załadować Twój plik logo-wizytowka.png, a w razie braku zdjęcie rozdzielnicy -->
+        <div class="absolute inset-0 z-0">
+            <img src="logo-wizytowka.png" 
+                 onerror="this.src='https://unsplash.com'" 
+                 alt="Rozdzielnica elektryczna i miernik Sonel MPI" 
+                 class="w-full h-full object-cover object-right opacity-60">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    Uprawnienia SEP • Pełne Protokoły
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+                    Profesjonalne <span class="text-yellow-400">Pomiary Elektryczne</span>
+                </h1>
+                <p class="text-lg text-slate-300 mb-8 leading-relaxed">
+                    Kompleksowe badania instalacji elektrycznych dla domów, firm i instytucji na terenie <strong class="text-white">Siemiatycz i okolic</strong>. Gwarancja bezpieczeństwa, nowoczesny sprzęt pomiarowy oraz dokumentacja honorowana przez nadzór budowlany i ubezpieczycieli.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#kontakt" class="inline-flex justify-center items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-4 rounded-xl text-base transition shadow-lg shadow-yellow-400/20">
+                        Zamów pomiar
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#uslugi" class="inline-flex justify-center items-center gap-2 bg-slate-800/80 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-8 py-4 rounded-xl text-base transition">
+                        Zakres usług
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZAKŁADKA: O NAS -->
+    <section id="o-nas" class="py-24 bg-slate-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="https://unsplash.com" 
+                         alt="Specjalista wykonujący pomiary elektryczne" 
+                         class="rounded-2xl shadow-2xl border border-slate-800 object-cover h-[420px] w-full">
+                    <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl hidden sm:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-yellow-400/20 p-3 rounded-xl text-yellow-400">
+                                <i data-lucide="award" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-extrabold text-white">100%</p>
+                                <p class="text-sm text-slate-400">Zgodności z normami PN-HD</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-yellow-400 font-semibold text-sm uppercase tracking-wider mb-2">O firmie EL Tech</h2>
+                    <h3 class="text-3xl sm:text-4xl font-bold text-white mb-6">Bezpieczeństwo Twojej instalacji w rękach fachowców</h3>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        <strong class="text-slate-200">EL Tech Pomiary Elektryczne</strong> to lokalna firma z siedzibą w <strong class="text-slate-200">Siemiatyczach</strong>, specjalizująca się w diagnostyce, przeglądach okresowych oraz odbiorach technicznych instalacji elektrycznych.
+                    </p>
+                    <p class="text-slate-400 mb-8 leading-relaxed">
+                        Pracujemy na certyfikowanych, wzorcowanych miernikach wielofunkcyjnych (m.in. Sonel MPI), co gwarantuje najwyższą precyzję wyników. Po każdym zleceniu wystawiamy czytelny, oficjalny protokół wymagany przez prawo budowlane oraz towarzystwa ubezpieczeniowe.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-yellow-400 shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-white">Uprawnienia SEP (E i D)</h4>
