@@ -12,27 +12,32 @@
 
   nav { background: #000000; border-bottom: 1px solid #222; padding: 12px 0; position: sticky; top: 0; z-index: 100; }
   nav .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .logo-img { height: 54px; width: auto; display: block; }
+  .logo-img { height: 52px; width: auto; display: block; }
   .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; }
   .menu a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: bold; }
   .menu a:hover { color: #facc15; }
 
   .btn { background: #facc15; color: #000000; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; border: none; cursor: pointer; font-size: 15px; }
   .btn:hover { background: #fde047; }
-  .btn-dark { background: #18181b; color: #fff; border: 1px solid #333; }
+  .btn-dark { background: rgba(24, 24, 27, 0.9); color: #fff; border: 1px solid #444; }
   .btn-sm { padding: 9px 16px; font-size: 13px; }
 
-  .hero { padding: 56px 0; border-bottom: 1px solid #1f1f23; background: radial-gradient(circle at 80% 30%, rgba(250, 204, 21, 0.12), transparent 55%); }
+  /* Podkład z logo-wizytowka.png */
+  .hero {
+    padding: 64px 0;
+    border-bottom: 1px solid #27272a;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 0.65) 100%), url('logo-wizytowka.png') center/cover no-repeat;
+  }
   .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; align-items: center; }
-  .tag { display: inline-block; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.4); color: #facc15; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px; }
-  .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 16px; }
+  .tag { display: inline-block; background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #facc15; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 99px; margin-bottom: 14px; }
+  .hero h1 { font-size: 36px; line-height: 1.15; margin-bottom: 16px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
   .hero h1 span { color: #facc15; }
-  .hero p { color: #cbd5e1; margin-bottom: 24px; font-size: 16px; }
+  .hero p { color: #e2e8f0; margin-bottom: 24px; font-size: 16px; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
   .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
-  .hero-box { background: #0a0a0c; border: 1px solid #27272a; border-radius: 14px; padding: 24px; text-align: center; }
-  .hero-box img { max-width: 100%; max-height: 180px; margin: 0 auto 14px; display: block; }
-  .hero-box p { font-size: 13px; color: #a1a1aa; margin: 0; }
+  .hero-box { background: rgba(10, 10, 12, 0.85); border: 1px solid #3f3f46; border-radius: 14px; padding: 14px; text-align: center; backdrop-filter: blur(4px); }
+  .hero-box img { width: 100%; border-radius: 10px; display: block; margin-bottom: 10px; }
+  .hero-box p { font-size: 13px; color: #cbd5e1; margin: 0; }
 
   section { padding: 50px 0; border-bottom: 1px solid #18181b; }
   h2 { font-size: 28px; margin-bottom: 8px; color: #fff; }
@@ -45,7 +50,8 @@
   .card p { color: #cbd5e1; font-size: 14px; }
 
   .project-card { background: #0f1117; border: 1px solid #222631; border-radius: 12px; overflow: hidden; }
-  .project-card img { width: 100%; height: 180px; object-fit: cover; display: block; background: #18181b; }
+  .project-img-wrap { width: 100%; height: 190px; background: #18181b; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .project-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .project-body { padding: 18px; }
   .project-body h3 { color: #fff; font-size: 17px; margin-bottom: 6px; }
   .project-body p { color: #94a3b8; font-size: 14px; }
@@ -88,7 +94,7 @@
       </div>
     </div>
     <div class="hero-box">
-      <img src="logo.png" alt="EL Tech Logo">
+      <img src="logo-wizytowka.png" alt="EL Tech Wizytówka">
       <p>Uprawnienia SEP (E + D) • Przeglądy 5-letnie • Odbiory budynków • Protokoły do ubezpieczenia</p>
     </div>
   </div>
@@ -113,26 +119,34 @@
       <div class="card"><h3>🔌 Pomiary uziemień</h3><p>Badanie rezystancji uziemienia roboczego i odgromowego wraz z protokołami SEP.</p></div>
     </div>
   </section>
-   <section id="realizacje">
+  <section id="realizacje">
     <h2>Przykładowe <span>realizacje</span></h2>
     <p class="sub">Wybrane zlecenia pomiarowe zrealizowane na terenie Siemiatycz i okolic</p>
     <div class="grid">
       <div class="project-card">
-        <img src="https://pexels.com" alt="Rozdzielnica">
+        <div class="project-img-wrap">
+          <img src="realizacja1.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 1 (realizacja1.jpg)';" alt="Odbiór domu jednorodzinnego">
+        </div>
         <div class="project-body">
           <h3>Odbiór domu jednorodzinnego</h3>
           <p>Kompleksowe pomiary pętli zwarcia, izolacji oraz badanie RCD w Siemiatyczach.</p>
         </div>
       </div>
+
       <div class="project-card">
-        <img src="https://pexels.com" alt="Przegląd instalacji">
+        <div class="project-img-wrap">
+          <img src="realizacja2.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 2 (realizacja2.jpg)';" alt="Przegląd 5-letni obiektu">
+        </div>
         <div class="project-body">
           <h3>Przegląd 5-letni obiektu</h3>
           <p>Okresowa kontrola instalacji elektrycznej na potrzeby nadzoru budowlanego i ubezpieczyciela.</p>
         </div>
       </div>
+
       <div class="project-card">
-        <img src="https://pexels.com" alt="Pomiary uziemienia">
+        <div class="project-img-wrap">
+          <img src="realizacja3.jpg" onerror="this.style.display='none'; this.parentElement.innerHTML='⚡ Zdjęcie realizacji 3 (realizacja3.jpg)';" alt="Pomiary uziemienia i odgromówki">
+        </div>
         <div class="project-body">
           <h3>Pomiary uziemienia i odgromówki</h3>
           <p>Weryfikacja ciągłości połączeń wyrównawczych i rezystancji uziomów z protokołem SEP.</p>
@@ -208,4 +222,3 @@
 </script>
 </body>
 </html>
-
