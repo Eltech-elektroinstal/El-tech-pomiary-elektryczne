@@ -4,8 +4,211 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
+    <style>
+        <!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
     <meta name="description" content="Profesjonalne pomiary elektryczne w Siemiatyczach i okolicach. Odbiory budynków, przeglądy 5-letnie, pomiary do ubezpieczenia, uprawnienia SEP.">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <!-- NAWIGACJA -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <span class="logo-badge">E<span>⚡</span>T</span>
+                <span class="logo-text">
+                    <strong>EL <span>Tech</span></strong>
+                    <small>Pomiary Elektryczne</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#o-nas">O nas</a>
+                <a href="#uslugi">Usługi</a>
+                <a href="#realizacje">Realizacje</a>
+                <a href="#kontakt">Kontakt</a>
+                <a href="tel:+48791612179" class="btn btn-primary btn-sm">📞 791 612 179</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu">☰</button>
+        </div>
+    </header>
+
+    <!-- SEKCJA GŁÓWNA (HERO) -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">⚡ Siemiatycze i okolice • Uprawnienia SEP</span>
+                <h1>Profesjonalne <span>Pomiary Elektryczne</span> i Protokoły</h1>
+                <p>Kompleksowe badania ochronne instalacji elektrycznych dla domów, wspólnot oraz firm. Certyfikowany sprzęt pomiarowy i pełna dokumentacja do odbioru budynku oraz ubezpieczenia.</p>
+                
+                <div class="hero-actions">
+                    <a href="#kontakt" class="btn btn-primary">Zgłoś pomiar online →</a>
+                    <a href="#uslugi" class="btn btn-outline">Zakres usług</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>SEP (E + D)</strong>
+                        <span>Pełne kwalifikacje</span>
+                    </div>
+                    <div>
+                        <strong class="accent">5 lat</strong>
+                        <span>Przeglądy okresowe</span>
+                    </div>
+                    <div>
+                        <strong>24–48h</strong>
+                        <span>Gotowe protokoły</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <img src="logo-wizytowka.png" 
+                     onerror="this.src='https://unsplash.com'" 
+                     alt="EL Tech Pomiary Elektryczne - rozdzielnica i miernik">
+                <div class="hero-card-body">
+                    <div class="hero-card-top">
+                        <span>Certyfikowany sprzęt</span>
+                        <span class="pill">Wzorcowany</span>
+                    </div>
+                    <p>Pomiary realizowane miernikami klasy <strong>Sonel MPI</strong> z kompletnym raportem dla nadzoru budowlanego i ubezpieczycieli.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS -->
+    <section id="o-nas" class="section section-dark">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://unsplash.com" alt="Pomiary instalacji elektrycznej">
+                <div class="about-float">
+                    <strong>PN-HD</strong>
+                    <span>Zgodność z normami</span>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <span class="section-tag">O firmie EL Tech</span>
+                <h2>Rzetelna diagnostyka instalacji na terenie Siemiatycz</h2>
+                <p><strong>EL Tech Pomiary Elektryczne</strong> specjalizuje się w kontrolach bezpieczeństwa instalacji elektrycznych oraz piorunochronnych w budynkach jednorodzinnych, mieszkaniach, lokalach usługowych i obiektach przemysłowych.</p>
+                <p>Regularne pomiary to wymóg Prawa Budowlanego, warunek wypłaty odszkodowania z polisy oraz skuteczna ochrona przed porażeniem i pożarem.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <h4>Pełne protokoły SEP</h4>
+                            <p>Czytelna dokumentacja z aktualnymi świadectwami wzorcowania.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <h4>Szybki dojazd i terminy</h4>
+                            <p>Sprawna realizacja zleceń w Siemiatyczach i powiecie.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section id="uslugi" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nasza oferta</span>
+                <h2>Zakres wykonywanych pomiarów</h2>
+                <p>Wykonujemy pełen pakiet badań ochronnych zgodnie z obowiązującymi przepisami Prawa Budowlanego.</p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-icon">🏠</div>
+                    <h3>Odbiory i przeglądy 5-letnie</h3>
+                    <p>Obowiązkowe okresowe kontrole instalacji elektrycznej i odgromowej co 5 lat oraz pomiary odbiorcze nowych budynków.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📄</div>
+                    <h3>Pomiary do ubezpieczenia</h3>
+                    <p>Dokumentacja wymagana przy zawarciu polisy ubezpieczeniowej domu lub firmy oraz zachowaniu jej ważności.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Badanie RCD, Zs i izolacji</h3>
+                    <p>Testy wyłączników różnicowoprądowych (RCD), pomiar impedancji pętli zwarcia (Zs) oraz rezystancji izolacji kabli.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🔌</div>
+                    <h3>Pomiary uziemień i protokoły</h3>
+                    <p>Badanie rezystancji uziemienia roboczego i odgromowego wraz z wystawieniem kompletnych protokołów SEP.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- REALIZACJE -->
+    <section id="realizacje" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2>Przykładowe realizacje</h2>
+                <p>Wybrane prace pomiarowe zrealizowane na terenie Siemiatycz i okolic.</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Rozdzielnica główna budynku">
+                        <span class="project-tag">Odbiór budynku</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Odbiór instalacji – Dom jednorodzinny</h3>
+                        <p>Pomiary pętli zwarcia, rezystancji izolacji obwodów oraz badanie RCD przed oddaniem budynku do użytkowania.</p>
+                        <div class="project-meta">📍 Siemiatycze • Protokół SEP</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Pomiary rozdzielni przemysłowej">
+                        <span class="project-tag">Przegląd 5-letni</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Okresowy przegląd obiektu usługowego</h3>
+                        <p>5-letni przegląd instalacji elektrycznej oraz uziemienia na potrzeby nadzoru budowlanego i ubezpieczyciela.</p>
+                        <div class="project-meta">📍 Powiat siemiatycki • Ubezpieczenie</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Pomiary uziemienia">
+                        <span class="project-tag">Uziemienia</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Pomiary uziemienia i odgromówki</h3>
+                        <p>Weryfikacja ciągłości połączeń wyrównawczych oraz rezystancji uziomów wraz z kompletną dokumentacją.</p>
+                        <div class="project-meta">📍 Siemiatycze i okolice • Badanie Zs / RCD</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+    </style>
 </head>
 <body>
 
