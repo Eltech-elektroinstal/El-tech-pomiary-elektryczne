@@ -5,14 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
     <meta name="description" content="Profesjonalne pomiary elektryczne w Siemiatyczach i okolicach. Odbiory budynków, przeglądy 5-letnie, pomiary do ubezpieczenia, uprawnienia SEP.">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-    <!-- NAWIGACJA -->
     <header class="navbar">
         <div class="container nav-inner">
             <a href="#" class="logo">
@@ -31,11 +27,10 @@
                 <a href="tel:+48791612179" class="btn btn-primary btn-sm">📞 791 612 179</a>
             </nav>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu">☰</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
         </div>
     </header>
 
-    <!-- SEKCJA GŁÓWNA (HERO) -->
     <section class="hero">
         <div class="container hero-grid">
             <div class="hero-content">
@@ -66,8 +61,8 @@
 
             <div class="hero-card">
                 <img src="logo-wizytowka.png" 
-                     onerror="this.src='https://unsplash.com'" 
-                     alt="EL Tech Pomiary Elektryczne - rozdzielnica i miernik">
+                     onerror="this.src='https://pexels.com'" 
+                     alt="EL Tech Pomiary Elektryczne">
                 <div class="hero-card-body">
                     <div class="hero-card-top">
                         <span>Certyfikowany sprzęt</span>
@@ -79,11 +74,10 @@
         </div>
     </section>
 
-    <!-- O NAS -->
     <section id="o-nas" class="section section-dark">
         <div class="container about-grid">
             <div class="about-image">
-                <img src="https://unsplash.com" alt="Pomiary instalacji elektrycznej">
+                <img src="https://pexels.com" alt="Pomiary instalacji elektrycznej">
                 <div class="about-float">
                     <strong>PN-HD</strong>
                     <span>Zgodność z normami</span>
@@ -116,7 +110,6 @@
         </div>
     </section>
 
-    <!-- USŁUGI -->
     <section id="uslugi" class="section">
         <div class="container">
             <div class="section-header">
@@ -153,7 +146,6 @@
         </div>
     </section>
 
-    <!-- REALIZACJE -->
     <section id="realizacje" class="section section-dark">
         <div class="container">
             <div class="section-header">
@@ -165,7 +157,7 @@
             <div class="projects-grid">
                 <article class="project-card">
                     <div class="project-img">
-                        <img src="https://unsplash.com" alt="Rozdzielnica główna budynku">
+                        <img src="https://pexels.com" alt="Rozdzielnica główna budynku">
                         <span class="project-tag">Odbiór budynku</span>
                     </div>
                     <div class="project-body">
@@ -177,7 +169,7 @@
 
                 <article class="project-card">
                     <div class="project-img">
-                        <img src="https://unsplash.com" alt="Pomiary rozdzielni przemysłowej">
+                        <img src="https://pexels.com" alt="Pomiary rozdzielni przemysłowej">
                         <span class="project-tag">Przegląd 5-letni</span>
                     </div>
                     <div class="project-body">
@@ -189,7 +181,7 @@
 
                 <article class="project-card">
                     <div class="project-img">
-                        <img src="https://unsplash.com" alt="Pomiary uziemienia">
+                        <img src="https://pexels.com" alt="Pomiary uziemienia">
                         <span class="project-tag">Uziemienia</span>
                     </div>
                     <div class="project-body">
@@ -197,3 +189,135 @@
                         <p>Weryfikacja ciągłości połączeń wyrównawczych oraz rezystancji uziomów wraz z kompletną dokumentacją.</p>
                         <div class="project-meta">📍 Siemiatycze i okolice • Badanie Zs / RCD</div>
                     </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <section id="kontakt" class="section">
+        <div class="container contact-grid">
+            <div class="contact-info">
+                <span class="section-tag">Kontakt</span>
+                <h2>Zamów pomiary lub zapytaj o wycenę</h2>
+                <p>Zadzwoń bezpośrednio, zeskanuj kod QR na telefon lub wypełnij formularz zgłoszeniowy online.</p>
+
+                <div class="contact-cards">
+                    <a href="tel:+48791612179" class="info-box">
+                        <span class="info-icon">📞</span>
+                        <div>
+                            <small>Telefon bezpośredni</small>
+                            <strong>791 612 179</strong>
+                        </div>
+                    </a>
+
+                    <a href="mailto:eltech.elektroinstal@gmail.com" class="info-box">
+                        <span class="info-icon">✉️</span>
+                        <div>
+                            <small>Adres e-mail</small>
+                            <strong>eltech.elektroinstal@gmail.com</strong>
+                        </div>
+                    </a>
+
+                    <div class="info-box">
+                        <span class="info-icon">📍</span>
+                        <div>
+                            <small>Obszar działania</small>
+                            <strong>Siemiatycze i okolice</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="qr-card">
+                    <div class="qr-box">
+                        <img id="qrImage" src="" alt="Kod QR wizytówki EL Tech">
+                    </div>
+                    <div class="qr-details">
+                        <span class="section-tag">Wizytówka vCard</span>
+                        <h3>Zeskanuj i zapisz kontakt</h3>
+                        <p>Skieruj aparat telefonu na kod QR, aby zapisać numer i adres e-mail w telefonie.</p>
+                        <button type="button" id="downloadVcfBtn" class="btn btn-outline btn-sm">⬇ Pobierz wizytówkę (.vcf)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <h3>Formularz zgłoszeniowy</h3>
+                <p>Wypełnij dane — oddzwonimy z wyceną i wolnym terminem.</p>
+
+                <form id="bookingForm">
+                    <input type="hidden" name="_subject" value="Nowe zgłoszenie pomiarów - EL Tech">
+                    <input type="hidden" name="_captcha" value="false">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Imię i nazwisko / Firma *</label>
+                            <input type="text" id="name" name="Imie_i_nazwisko" required placeholder="Jan Kowalski">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon kontaktowy *</label>
+                            <input type="tel" id="phone" name="Telefon" required placeholder="np. 600 000 000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">E-mail (opcjonalnie)</label>
+                            <input type="email" id="email" name="Email" placeholder="jan@domena.pl">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">Miejscowość *</label>
+                            <input type="text" id="city" name="Miejscowosc" required placeholder="np. Siemiatycze">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service">Rodzaj pomiarów *</label>
+                            <select id="service" name="Rodzaj_pomiarow">
+                                <option value="Odbiór budynku">Odbiór budynku (nowa instalacja)</option>
+                                <option value="Przegląd 5-letni">Przegląd okresowy 5-letni</option>
+                                <option value="Pomiary do ubezpieczenia">Pomiary do ubezpieczenia</option>
+                                <option value="Badanie RCD / Zs / izolacji">Badanie RCD, Zs, izolacji</option>
+                                <option value="Pomiary uziemień">Pomiary uziemień / odgromówki</option>
+                                <option value="Inne">Inne / Pakiet pomiarów</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="building">Typ obiektu</label>
+                            <select id="building" name="Typ_obiektu">
+                                <option value="Dom jednorodzinny">Dom jednorodzinny</option>
+                                <option value="Mieszkanie">Mieszkanie</option>
+                                <option value="Lokal usługowy / Biuro">Lokal usługowy / Biuro</option>
+                                <option value="Hala / Gospodarstwo">Hala / Gospodarstwo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Dodatkowe informacje / Preferowany termin</label>
+                        <textarea id="message" name="Wiadomosc" rows="3" placeholder="Opisz krótko zakres prac..."></textarea>
+                    </div>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span>Wyrażam zgodę na kontakt telefoniczny lub mailowy przez firmę <strong>EL Tech Pomiary Elektryczne</strong> w celu przygotowania wyceny.</span>
+                    </label>
+
+                    <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Wyślij zgłoszenie</button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> <strong>EL Tech Pomiary Elektryczne</strong> • Siemiatycze</p>
+            <p>Uprawnienia SEP • Protokoły • Tel. 791 612 179</p>
+        </div>
+    </footer>
+
+    <a href="tel:+48791612179" class="floating-call" aria-label="Zadzwoń">📞</a>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
