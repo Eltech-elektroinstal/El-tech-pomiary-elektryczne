@@ -1,578 +1,202 @@
-
----
-
-### 2. Plik `style.css` (wygląd, kolory, responsywność)
-
-```css
-:root {
-    --bg-main: #090d16;
-    --bg-dark: #060911;
-    --bg-card: #111827;
-    --border: #1f2937;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --yellow: #facc15;
-    --yellow-hover: #fde047;
-    --dark-text: #090d16;
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    line-height: 1.6;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-.container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* PRZYCISKI */
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 26px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 15px;
-    cursor: pointer;
-    border: none;
-    transition: all 0.2s ease;
-}
-
-.btn-sm {
-    padding: 10px 18px;
-    font-size: 14px;
-}
-
-.btn-full {
-    width: 100%;
-    padding: 16px;
-    font-size: 16px;
-}
-
-.btn-primary {
-    background-color: var(--yellow);
-    color: var(--dark-text);
-    box-shadow: 0 8px 24px rgba(250, 204, 21, 0.22);
-}
-
-.btn-primary:hover {
-    background-color: var(--yellow-hover);
-    transform: translateY(-2px);
-}
-
-.btn-outline {
-    background-color: rgba(30, 41, 59, 0.7);
-    color: var(--text-main);
-    border: 1px solid #334155;
-}
-
-.btn-outline:hover {
-    border-color: var(--yellow);
-    color: var(--yellow);
-}
-
-/* NAWIGACJA */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 100;
-    background: rgba(6, 9, 17, 0.9);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-    height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo-badge {
-    background: #111827;
-    border: 1px solid rgba(250, 204, 21, 0.5);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-weight: 900;
-    font-size: 20px;
-    font-style: italic;
-    color: #fff;
-}
-
-.logo-badge span {
-    color: var(--yellow);
-}
-
-.logo-text strong {
-    display: block;
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.1;
-}
-
-.logo-text strong span {
-    color: var(--yellow);
-}
-
-.logo-text small {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--text-muted);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-.nav-links a:not(.btn) {
-    font-size: 14px;
-    font-weight: 500;
-    color: #cbd5e1;
-    transition: color 0.2s;
-}
-
-.nav-links a:not(.btn):hover {
-    color: var(--yellow);
-}
-
-.menu-toggle {
-    display: none;
-    background: #111827;
-    border: 1px solid var(--border);
-    color: #fff;
-    font-size: 22px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* HERO */
-.hero {
-    padding: 130px 0 90px;
-    background-image: 
-        radial-gradient(circle at 80% 30%, rgba(250, 204, 21, 0.12), transparent 45%),
-        linear-gradient(to right, rgba(250, 204, 21, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(250, 204, 21, 0.03) 1px, transparent 1px);
-    background-size: auto, 44px 44px, 44px 44px;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.9fr;
-    gap: 48px;
-    align-items: center;
-}
-
-.badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(250, 204, 21, 0.1);
-    border: 1px solid rgba(250, 204, 21, 0.35);
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: clamp(34px, 5vw, 54px);
-    font-weight: 900;
-    line-height: 1.12;
-    margin-bottom: 20px;
-}
-
-.hero h1 span {
-    color: var(--yellow);
-}
-
-.hero-content > p {
-    font-size: 17px;
-    color: #cbd5e1;
-    margin-bottom: 32px;
-    max-width: 580px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 40px;
-}
-
-.hero-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    max-width: 480px;
-}
-
-.hero-stats strong {
-    display: block;
-    font-size: 22px;
-    font-weight: 800;
-}
-
-.hero-stats strong.accent {
-    color: var(--yellow);
-}
-
-.hero-stats span {
-    font-size: 12px;
-    color: var(--text-muted);
-}
-
-.hero-card {
-    background: var(--bg-card);
-    border: 1px solid #283548;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
-}
-
-.hero-card img {
-    width: 100%;
-    height: 270px;
-    object-fit: cover;
-}
-
-.hero-card-body {
-    padding: 22px;
-    background: #0b1120;
-}
-
-.hero-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-.pill {
-    background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 12px;
-}
-
-.hero-card-body p {
-    font-size: 14px;
-    color: #cbd5e1;
-}
-
-/* SEKCJE OGÓLNE */
-.section {
-    padding: 90px 0;
-    border-top: 1px solid var(--border);
-}
-
-.section-dark {
-    background-color: var(--bg-dark);
-}
-
-.section-tag {
-    display: inline-block;
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 8px;
-}
-
-.section-header {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 54px;
-}
-
-.section-header h2, .about-text h2, .contact-info h2 {
-    font-size: clamp(28px, 4vw, 38px);
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 14px;
-}
-
-.section-header p {
-    color: var(--text-muted);
-}
-
-/* O NAS */
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.about-image {
-    position: relative;
-}
-
-.about-image img {
-    border-radius: 20px;
-    height: 400px;
-    width: 100%;
-    object-fit: cover;
-    border: 1px solid var(--border);
-}
-
-.about-float {
-    position: absolute;
-    bottom: -18px;
-    right: 20px;
-    background: var(--bg-card);
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    padding: 16px 22px;
-    border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-}
-
-.about-float strong {
-    display: block;
-    font-size: 22px;
-    color: var(--yellow);
-}
-
-.about-float span {
-    font-size: 12px;
-    color: var(--text-muted);
-}
-
-.about-text > p {
-    color: #cbd5e1;
-    margin-bottom: 16px;
-}
-
-.features-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 28px;
-}
-
-.feature-item {
-    display: flex;
-    gap: 12px;
-}
-
-.feature-item .check {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: rgba(250, 204, 21, 0.15);
-    color: var(--yellow);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    flex-shrink: 0;
-    margin-top: 2px;
-}
-
-.feature-item h4 {
-    font-size: 15px;
-    margin-bottom: 4px;
-}
-
-.feature-item p {
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-/* KARTY USŁUG */
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-}
-
-.card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 28px 24px;
-    transition: transform 0.2s, border-color 0.2s;
-}
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(250, 204, 21, 0.5);
-}
-
-.card-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(250, 204, 21, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.card h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.card p {
-    font-size: 14px;
-    color: var(--text-muted);
-}
-
-/* REALIZACJE */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 26px;
-}
-
-.project-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-}
-
-.project-img {
-    position: relative;
-    height: 220px;
-}
-
-.project-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.project-tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    background: rgba(6, 9, 17, 0.85);
-    color: var(--yellow);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-}
-
-.project-body {
-    padding: 24px;
-}
-
-.project-body h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-}
-
-.project-body p {
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-}
-
-.project-meta {
-    font-size: 12px;
-    color: var(--yellow);
-    font-weight: 600;
-}
-
-/* KONTAKT, QR I FORMULARZ */
-.contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: 44px;
-    align-items: start;
-}
-
-.contact-info > p {
-    color: var(--text-muted);
-    margin-bottom: 28px;
-}
-
-.contact-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-.info-box {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 16px 20px;
-    border-radius: 14px;
-    transition: border-color 0.2s;
-}
-
-a.info-box:hover {
-    border-color: var(--yellow);
-}
-
-.info-icon {
-    width: 44px;
-    height: 44px;
-    background: rgba(250, 204, 21, 0.12);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-}
-
-.info-box small {
-    display: block;
-    font-size: 12px;
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL Tech Pomiary Elektryczne • Siemiatycze</title>
+    <meta name="description" content="Profesjonalne pomiary elektryczne w Siemiatyczach i okolicach. Odbiory budynków, przeglądy 5-letnie, pomiary do ubezpieczenia, uprawnienia SEP.">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+    <!-- NAWIGACJA -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <span class="logo-badge">E<span>⚡</span>T</span>
+                <span class="logo-text">
+                    <strong>EL <span>Tech</span></strong>
+                    <small>Pomiary Elektryczne</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#o-nas">O nas</a>
+                <a href="#uslugi">Usługi</a>
+                <a href="#realizacje">Realizacje</a>
+                <a href="#kontakt">Kontakt</a>
+                <a href="tel:+48791612179" class="btn btn-primary btn-sm">📞 791 612 179</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Otwórz menu">☰</button>
+        </div>
+    </header>
+
+    <!-- SEKCJA GŁÓWNA (HERO) -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">⚡ Siemiatycze i okolice • Uprawnienia SEP</span>
+                <h1>Profesjonalne <span>Pomiary Elektryczne</span> i Protokoły</h1>
+                <p>Kompleksowe badania ochronne instalacji elektrycznych dla domów, wspólnot oraz firm. Certyfikowany sprzęt pomiarowy i pełna dokumentacja do odbioru budynku oraz ubezpieczenia.</p>
+                
+                <div class="hero-actions">
+                    <a href="#kontakt" class="btn btn-primary">Zgłoś pomiar online →</a>
+                    <a href="#uslugi" class="btn btn-outline">Zakres usług</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong>SEP (E + D)</strong>
+                        <span>Pełne kwalifikacje</span>
+                    </div>
+                    <div>
+                        <strong class="accent">5 lat</strong>
+                        <span>Przeglądy okresowe</span>
+                    </div>
+                    <div>
+                        <strong>24–48h</strong>
+                        <span>Gotowe protokoły</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <img src="logo-wizytowka.png" 
+                     onerror="this.src='https://unsplash.com'" 
+                     alt="EL Tech Pomiary Elektryczne - rozdzielnica i miernik">
+                <div class="hero-card-body">
+                    <div class="hero-card-top">
+                        <span>Certyfikowany sprzęt</span>
+                        <span class="pill">Wzorcowany</span>
+                    </div>
+                    <p>Pomiary realizowane miernikami klasy <strong>Sonel MPI</strong> z kompletnym raportem dla nadzoru budowlanego i ubezpieczycieli.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS -->
+    <section id="o-nas" class="section section-dark">
+        <div class="container about-grid">
+            <div class="about-image">
+                <img src="https://unsplash.com" alt="Pomiary instalacji elektrycznej">
+                <div class="about-float">
+                    <strong>PN-HD</strong>
+                    <span>Zgodność z normami</span>
+                </div>
+            </div>
+
+            <div class="about-text">
+                <span class="section-tag">O firmie EL Tech</span>
+                <h2>Rzetelna diagnostyka instalacji na terenie Siemiatycz</h2>
+                <p><strong>EL Tech Pomiary Elektryczne</strong> specjalizuje się w kontrolach bezpieczeństwa instalacji elektrycznych oraz piorunochronnych w budynkach jednorodzinnych, mieszkaniach, lokalach usługowych i obiektach przemysłowych.</p>
+                <p>Regularne pomiary to wymóg Prawa Budowlanego, warunek wypłaty odszkodowania z polisy oraz skuteczna ochrona przed porażeniem i pożarem.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <h4>Pełne protokoły SEP</h4>
+                            <p>Czytelna dokumentacja z aktualnymi świadectwami wzorcowania.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <span class="check">✓</span>
+                        <div>
+                            <h4>Szybki dojazd i terminy</h4>
+                            <p>Sprawna realizacja zleceń w Siemiatyczach i powiecie.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section id="uslugi" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nasza oferta</span>
+                <h2>Zakres wykonywanych pomiarów</h2>
+                <p>Wykonujemy pełen pakiet badań ochronnych zgodnie z obowiązującymi przepisami Prawa Budowlanego.</p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-icon">🏠</div>
+                    <h3>Odbiory i przeglądy 5-letnie</h3>
+                    <p>Obowiązkowe okresowe kontrole instalacji elektrycznej i odgromowej co 5 lat oraz pomiary odbiorcze nowych budynków.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">📄</div>
+                    <h3>Pomiary do ubezpieczenia</h3>
+                    <p>Dokumentacja wymagana przy zawarciu polisy ubezpieczeniowej domu lub firmy oraz zachowaniu jej ważności.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Badanie RCD, Zs i izolacji</h3>
+                    <p>Testy wyłączników różnicowoprądowych (RCD), pomiar impedancji pętli zwarcia (Zs) oraz rezystancji izolacji kabli.</p>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">🔌</div>
+                    <h3>Pomiary uziemień i protokoły</h3>
+                    <p>Badanie rezystancji uziemienia roboczego i odgromowego wraz z wystawieniem kompletnych protokołów SEP.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- REALIZACJE -->
+    <section id="realizacje" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Portfolio</span>
+                <h2>Przykładowe realizacje</h2>
+                <p>Wybrane prace pomiarowe zrealizowane na terenie Siemiatycz i okolic.</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Rozdzielnica główna budynku">
+                        <span class="project-tag">Odbiór budynku</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Odbiór instalacji – Dom jednorodzinny</h3>
+                        <p>Pomiary pętli zwarcia, rezystancji izolacji obwodów oraz badanie RCD przed oddaniem budynku do użytkowania.</p>
+                        <div class="project-meta">📍 Siemiatycze • Protokół SEP</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Pomiary rozdzielni przemysłowej">
+                        <span class="project-tag">Przegląd 5-letni</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Okresowy przegląd obiektu usługowego</h3>
+                        <p>5-letni przegląd instalacji elektrycznej oraz uziemienia na potrzeby nadzoru budowlanego i ubezpieczyciela.</p>
+                        <div class="project-meta">📍 Powiat siemiatycki • Ubezpieczenie</div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-img">
+                        <img src="https://unsplash.com" alt="Pomiary uziemienia">
+                        <span class="project-tag">Uziemienia</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Pomiary uziemienia i odgromówki</h3>
+                        <p>Weryfikacja ciągłości połączeń wyrównawczych oraz rezystancji uziomów wraz z kompletną dokumentacją.</p>
+                        <div class="project-meta">📍 Siemiatycze i okolice • Badanie Zs / RCD</div>
+                    </div>
+                </article>
+            </div>
+        </div>
